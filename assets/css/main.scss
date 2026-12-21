@@ -349,8 +349,3 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
 .page__content .course__chapter--locked .course__title {
   color: $muted-text-color;
 }
-
-.page__content .course__credits {
-  font-size: 0.75em;
-  color: $muted-text-color;
-}

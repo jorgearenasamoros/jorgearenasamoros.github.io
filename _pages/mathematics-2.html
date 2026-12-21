@@ -11,9 +11,7 @@ permalink: /teaching/mathematics-2/
 {% assign course = site.data.mathematics_2 %}
 {% assign folder = "/assets/teaching/mathematics-2/" %}
 
-<p>Business Administration and Marketing, University of Alicante. Academic year 2026-27, second semester.</p>
-
-<p>This is a course on optimization: how to choose the best alternative, first with no constraints and then with them, and what the answer means in economic terms. Each chapter opens here when we reach it in class.</p>
+<p>Business Administration and Marketing, University of Alicante. Academic year 2026-27, second semester. <a href="https://cvnet.cpd.ua.es/Guia-Docente/?wlengua=es&amp;wcodasi=22005&amp;scaca=2011-12">Course guide</a>.</p>
 
 <ol class="course">
 {% for chapter in course.chapters %}
@@ -30,8 +28,14 @@ permalink: /teaching/mathematics-2/
 {% endfor %}
 </ol>
 
+<h2>Assessment</h2>
+<ul>
+  <li>10% attendance and participation</li>
+  <li>40% midterms</li>
+  <li>50% final exam</li>
+</ul>
+
 {% if course.exams %}
-<h2>Exams</h2>
 <table>
   <thead><tr><th>Exam</th><th>Date</th><th>Chapters</th><th>Weight</th></tr></thead>
   <tbody>
@@ -43,5 +47,3 @@ permalink: /teaching/mathematics-2/
 {% endif %}
 
 <p>Questions: <a href="mailto:jorge.arenas@ua.es">jorge.arenas@ua.es</a>, or office 72 in the Edificio de Ciencias Sociales.</p>
-
-<p class="course__credits">Lecture notes by Begoña Subiza and Josep E. Peris, University of Alicante (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND</a>). English version and slides by Reza Masoudnia.</p>
