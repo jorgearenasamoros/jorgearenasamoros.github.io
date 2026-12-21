@@ -91,10 +91,10 @@ chapters:
       - label: "Solutions"
         file: "ch5-solutions.pdf"
 
-# Otros materiales: la sección "Other materials", debajo de los temas. Igual que los
-# materiales de los temas, cada botón sale solo si su archivo está subido, y la sección
-# entera no aparece mientras no haya ninguno. Los .tex están en la carpeta del curso,
-# en Exams 2026-27.
+# Otros materiales: la sección "Other materials", debajo de los temas, como una lista de
+# enlaces. Igual que los materiales de los temas, cada uno sale solo si su archivo está
+# subido, y la sección entera no aparece mientras no haya ninguno. Los .tex están en la
+# carpeta del curso, en Exams 2026-27.
 other:
   - label: "Test 1: Introduction"
     file: "practice-test-1.pdf"
