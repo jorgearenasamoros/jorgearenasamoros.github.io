@@ -19,7 +19,7 @@ chapters:
         file: "ch1-slides.pdf"
       - label: "Solutions"
         file: "ch1-solutions.pdf"
-      - label: "Python"
+      - label: "Code"
         file: "ch1-python-diet.ipynb"
         colab: true
 
