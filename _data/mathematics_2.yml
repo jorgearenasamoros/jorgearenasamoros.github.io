@@ -89,6 +89,24 @@ chapters:
       - label: "Solutions"
         file: "ch5-solutions.pdf"
 
+# Otros materiales: la sección "Other materials", debajo de los temas. Igual que los
+# materiales de los temas, cada botón sale solo si su archivo está subido, y la sección
+# entera no aparece mientras no haya ninguno. Los .tex están en la carpeta del curso,
+# en Exams 2026-27.
+other:
+  - label: "Test 1: Introduction"
+    file: "practice-test-1.pdf"
+  - label: "Test 2: Preliminaries"
+    file: "practice-test-2.pdf"
+  - label: "Test 3: Unconstrained optimization"
+    file: "practice-test-3.pdf"
+  - label: "Test 4: Constrained optimization"
+    file: "practice-test-4.pdf"
+  - label: "Test 5: Linear programming"
+    file: "practice-test-5.pdf"
+  - label: "Mock final exam"
+    file: "mock-final-exam.pdf"
+
 # Exámenes: rellenar cuando estén las fechas. Mientras no haya ninguno, la página
 # no muestra la sección. Ejemplo:
 #

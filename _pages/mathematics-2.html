@@ -8,7 +8,8 @@ permalink: /teaching/mathematics-2/
   Temas y archivos en _data/mathematics_2.yml. Un tema está abierto si alguno de sus
   archivos existe en assets/teaching/mathematics-2/; si no, sale con candado. Los
   cuadernos (code) van en una fila bajo los botones, uno por ejemplo, y se abren en
-  Google Colab, que los lee de este repositorio.
+  Google Colab, que los lee de este repositorio. "Other materials" (controles de práctica
+  y examen final de prueba) sigue la misma regla: cada botón sale si su archivo está subido.
 {% endcomment %}
 {% assign course = site.data.mathematics_2 %}
 {% assign folder = "/assets/teaching/mathematics-2/" %}
@@ -42,6 +43,14 @@ Academic year 2026-27, second semester.<br>
   </li>
 {% endfor %}
 </ol>
+
+{% capture other %}{% for material in course.other %}{% assign path = folder | append: material.file %}{% assign uploaded = site.static_files | where: "path", path | first %}{% if uploaded %}<a class="btn btn--primary" href="{{ path | relative_url }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
+{% assign other = other | strip %}
+{% if other != '' %}
+<h2 id="other-materials">Other materials</h2>
+<p>Practice tests, one per chapter, and a mock final exam, made with questions from the exams of previous years.</p>
+<p class="course__links">{{ other }}</p>
+{% endif %}
 
 <h2>Assessment</h2>
 <ul>
