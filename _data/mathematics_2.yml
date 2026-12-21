@@ -25,6 +25,8 @@ chapters:
       - label: "Solutions"
         file: "ch1-solutions.pdf"
     code:
+      - title: "The rocket: what is maximizing?"
+        file: "ch1-python-rocket.ipynb"
       - title: "The diet problem"
         file: "ch1-python-diet.ipynb"
 
