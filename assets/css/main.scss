@@ -355,6 +355,34 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   color: mix(#000, #082b73, 25%);
 }
 
+/* Cuadernos de Colab de un tema: desplegable "Code" bajo los botones, como los Abstract
+   de Research (su flecha y su color vienen de .page__content details > summary) */
+.page__content .course__code {
+  margin-top: 0.3em;
+}
+
+.page__content .course__code > ul {
+  margin: 0.6em 0 0;
+  padding: 0.7em 1.1em 0.7em 2.2em;
+  background: #fff;
+  border-left: 3px solid $primary-color;
+  border-radius: 0 $border-radius $border-radius 0;
+  font-size: 0.8em;
+  line-height: 1.6;
+  list-style: disc;
+}
+
+.page__content .course__code > ul li {
+  margin: 0;
+  font-size: 1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page__content .course__code[open] > ul {
+    animation: abstract-in 0.25s ease-out;
+  }
+}
+
 .course__chapter--locked .course__number,
 .page__content .course__chapter--locked .course__title {
   color: $muted-text-color;

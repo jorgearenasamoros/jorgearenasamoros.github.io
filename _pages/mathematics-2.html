@@ -7,7 +7,8 @@ permalink: /teaching/mathematics-2/
 {% comment %}
   Temas y archivos en _data/mathematics_2.yml. Un tema está abierto si alguno de sus
   archivos existe en assets/teaching/mathematics-2/; si no, sale con candado. Los
-  cuadernos (colab: true) se abren en Google Colab, que los lee de este repositorio.
+  cuadernos (code) van en un desplegable bajo los botones y se abren en Google Colab,
+  que los lee de este repositorio.
 {% endcomment %}
 {% assign course = site.data.mathematics_2 %}
 {% assign folder = "/assets/teaching/mathematics-2/" %}
@@ -20,14 +21,24 @@ Academic year 2026-27, second semester.<br>
 
 <ol class="course">
 {% for chapter in course.chapters %}
-  {% capture links %}{% for material in chapter.materials %}{% assign path = folder | append: material.file %}{% assign uploaded = site.static_files | where: "path", path | first %}{% if uploaded %}{% if material.colab %}{% assign href = colab | append: path %}{% else %}{% assign href = path | relative_url %}{% endif %}<a class="btn btn--primary" href="{{ href }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
+  {% capture links %}{% for material in chapter.materials %}{% assign path = folder | append: material.file %}{% assign uploaded = site.static_files | where: "path", path | first %}{% if uploaded %}<a class="btn btn--primary" href="{{ path | relative_url }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
   {% assign links = links | strip %}
-  <li class="course__chapter{% if links == '' %} course__chapter--locked{% endif %}">
+  {% capture code %}{% for notebook in chapter.code %}{% assign path = folder | append: notebook.file %}{% assign uploaded = site.static_files | where: "path", path | first %}{% if uploaded %}<li><a class="course-link" href="{{ colab }}{{ path }}">{{ notebook.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% assign code = code | strip %}
+  {% assign notebooks = code | split: "<li>" | size | minus: 1 %}
+  {% if links == '' and code == '' %}{% assign locked = true %}{% else %}{% assign locked = false %}{% endif %}
+  <li class="course__chapter{% if locked %} course__chapter--locked{% endif %}">
     <span class="course__number" aria-hidden="true">{{ chapter.number }}</span>
     <div>
       <h2 class="course__title" id="chapter-{{ chapter.number }}"><span class="visually-hidden">Chapter {{ chapter.number }}: </span>{{ chapter.title }}</h2>
       <p class="course__topics">{{ chapter.topics }}</p>
-      {% if links == '' %}<p class="course__status"><i class="fas fa-fw fa-lock" aria-hidden="true"></i> Not open yet</p>{% else %}<p class="course__links">{{ links }}</p>{% endif %}
+      {% if locked %}<p class="course__status"><i class="fas fa-fw fa-lock" aria-hidden="true"></i> Not open yet</p>{% else %}
+      {% if links != '' %}<p class="course__links">{{ links }}</p>{% endif %}
+      {% if code != '' %}<details class="course__code">
+        <summary>Code ({{ notebooks }})</summary>
+        <ul>{{ code }}</ul>
+      </details>{% endif %}
+      {% endif %}
     </div>
   </li>
 {% endfor %}
