@@ -295,3 +295,62 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
 .page__footer-follow .social-icons .fa-linkedin {
   color: #171516;
 }
+
+/* Página de un curso (Teaching): los temas en orden, separados por una línea. El tema
+   abierto lleva sus botones; el que aún no lo está, un candado y el texto atenuado */
+.page__content .course {
+  margin: 1.8em 0 2em;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .course__chapter {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;
+  column-gap: 0.9em;
+  margin: 0;
+  padding: 1.1em 0;
+  border-top: 1px solid $border-color;
+}
+
+.page__content .course__chapter:last-child {
+  border-bottom: 1px solid $border-color;
+}
+
+.course__number {
+  font-size: 1.6em;
+  font-weight: bold;
+  line-height: 1;
+  color: $primary-color;
+}
+
+.page__content .course__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.page__content .course__topics,
+.page__content .course__status {
+  margin: 0.2em 0 0;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: $muted-text-color;
+}
+
+.page__content .course__links {
+  margin: 0.2em 0 0;
+}
+
+.course__chapter--locked .course__number,
+.page__content .course__chapter--locked .course__title {
+  color: $muted-text-color;
+}
+
+.page__content .course__credits {
+  font-size: 0.75em;
+  color: $muted-text-color;
+}

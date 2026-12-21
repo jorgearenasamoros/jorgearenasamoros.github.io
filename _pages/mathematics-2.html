@@ -1,0 +1,47 @@
+---
+layout: single
+title: "Mathematics II"
+excerpt: "Course materials for Mathematics II, University of Alicante, 2026-27."
+permalink: /teaching/mathematics-2/
+---
+{% comment %}
+  Temas y archivos en _data/mathematics_2.yml. Un tema está abierto si alguno de sus
+  PDF existe en assets/teaching/mathematics-2/; si no, sale con candado.
+{% endcomment %}
+{% assign course = site.data.mathematics_2 %}
+{% assign folder = "/assets/teaching/mathematics-2/" %}
+
+<p>Business Administration and Marketing, University of Alicante. Academic year 2026-27, second semester.</p>
+
+<p>This is a course on optimization: how to choose the best alternative, first with no constraints and then with them, and what the answer means in economic terms. Each chapter opens here when we reach it in class.</p>
+
+<ol class="course">
+{% for chapter in course.chapters %}
+  {% capture links %}{% for material in chapter.materials %}{% assign path = folder | append: material.file %}{% assign pdf = site.static_files | where: "path", path | first %}{% if pdf %}<a class="btn btn--primary" href="{{ path | relative_url }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
+  {% assign links = links | strip %}
+  <li class="course__chapter{% if links == '' %} course__chapter--locked{% endif %}">
+    <span class="course__number" aria-hidden="true">{{ chapter.number }}</span>
+    <div>
+      <h2 class="course__title" id="chapter-{{ chapter.number }}"><span class="visually-hidden">Chapter {{ chapter.number }}: </span>{{ chapter.title }}</h2>
+      <p class="course__topics">{{ chapter.topics }}</p>
+      {% if links == '' %}<p class="course__status"><i class="fas fa-fw fa-lock" aria-hidden="true"></i> Not open yet</p>{% else %}<p class="course__links">{{ links }}</p>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ol>
+
+{% if course.exams %}
+<h2>Exams</h2>
+<table>
+  <thead><tr><th>Exam</th><th>Date</th><th>Chapters</th><th>Weight</th></tr></thead>
+  <tbody>
+  {% for exam in course.exams %}
+    <tr><td>{{ exam.name }}</td><td>{{ exam.date }}</td><td>{{ exam.chapters }}</td><td>{{ exam.weight }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<p>Questions: <a href="mailto:jorge.arenas@ua.es">jorge.arenas@ua.es</a>, or office 72 in the Edificio de Ciencias Sociales.</p>
+
+<p class="course__credits">Lecture notes by Begoña Subiza and Josep E. Peris, University of Alicante (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND</a>). English version and slides by Reza Masoudnia.</p>

@@ -1,0 +1,77 @@
+# Mathematics II: temas y materiales de la página /teaching/mathematics-2/
+#
+# Un material sale en la web solo si su PDF está en assets/teaching/mathematics-2/.
+# Mientras un tema no tenga ninguno, aparece con candado. No hay que tocar este
+# archivo para abrir un tema: basta con subir sus PDF.
+#
+# Este repositorio es público: un PDF subido se puede descargar aunque la página no
+# lo enlace. No subir nada antes de querer abrirlo.
+
+chapters:
+  - number: 1
+    title: "Introduction"
+    topics: "Decisions as optimization problems, constraints, and an inventory of business examples"
+    materials:
+      - label: "Notes"
+        file: "ch1-notes.pdf"
+      - label: "Slides"
+        file: "ch1-slides.pdf"
+      - label: "Solutions"
+        file: "ch1-solutions.pdf"
+
+  - number: 2
+    title: "Preliminaries"
+    topics: "Vectors, quadratic forms, topology, functions of several variables, directional derivatives, the Hessian matrix and Taylor expansions"
+    materials:
+      - label: "Notes"
+        file: "ch2-notes.pdf"
+      - label: "Slides"
+        file: "ch2-slides.pdf"
+      - label: "Slides: topology"
+        file: "ch2-slides-topology.pdf"
+      - label: "Solutions"
+        file: "ch2-solutions.pdf"
+
+  - number: 3
+    title: "Unconstrained optimization"
+    topics: "The Weierstrass theorem, level curves, and first- and second-order conditions"
+    materials:
+      - label: "Notes"
+        file: "ch3-notes.pdf"
+      - label: "Slides"
+        file: "ch3-slides.pdf"
+      - label: "Solutions"
+        file: "ch3-solutions.pdf"
+
+  - number: 4
+    title: "Constrained optimization"
+    topics: "Equality constraints and the Lagrangian, multipliers and their economic meaning, inequality constraints"
+    materials:
+      - label: "Notes"
+        file: "ch4-notes.pdf"
+      - label: "Slides"
+        file: "ch4-slides.pdf"
+      - label: "Slides: inequality constraints"
+        file: "ch4-slides-inequality.pdf"
+      - label: "Solutions"
+        file: "ch4-solutions.pdf"
+
+  - number: 5
+    title: "Linear programming"
+    topics: "The standard problem, duality, complementary slackness, the simplex algorithm and integer variables"
+    materials:
+      - label: "Notes"
+        file: "ch5-notes.pdf"
+      - label: "Slides"
+        file: "ch5-slides.pdf"
+      - label: "Solutions"
+        file: "ch5-solutions.pdf"
+
+# Exámenes: rellenar cuando estén las fechas. Mientras no haya ninguno, la página
+# no muestra la sección. Ejemplo:
+#
+#   - name: "Midterm 1"
+#     date: "Monday 16 March"
+#     chapters: "1 and 2"
+#     weight: "20%"
+exams:
