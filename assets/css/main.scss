@@ -355,32 +355,52 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   color: mix(#000, #082b73, 25%);
 }
 
-/* Cuadernos de Colab de un tema: desplegable "Code" bajo los botones, como los Abstract
-   de Research (su flecha y su color vienen de .page__content details > summary) */
+/* Cuadernos de Colab de un tema: fila "Code" bajo los botones, un enlace por ejemplo, con
+   contorno y letra en azul marino (el de los enlaces del curso); al pasar el ratón, relleno */
 .page__content .course__code {
-  margin-top: 0.3em;
+  margin-top: 0.6em;
 }
 
-.page__content .course__code > ul {
-  margin: 0.6em 0 0;
-  padding: 0.7em 1.1em 0.7em 2.2em;
-  background: #fff;
-  border-left: 3px solid $primary-color;
-  border-radius: 0 $border-radius $border-radius 0;
-  font-size: 0.8em;
-  line-height: 1.6;
-  list-style: disc;
+.page__content .course__code-label {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.75em;
+  font-weight: bold;
+  color: #082b73;
 }
 
-.page__content .course__code > ul li {
+.page__content .course__code ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
   margin: 0;
-  font-size: 1em;
+  padding: 0;
+  list-style: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .page__content .course__code[open] > ul {
-    animation: abstract-in 0.25s ease-out;
-  }
+.page__content .course__code li {
+  margin: 0;
+}
+
+.page__content a.course__notebook,
+.page__content a.course__notebook:visited {
+  display: inline-block;
+  padding: 0.35em 0.8em;
+  font-size: 0.7em;
+  line-height: 1.3;
+  color: #082b73;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #082b73;
+  border-radius: $border-radius;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page__content a.course__notebook:hover,
+.page__content a.course__notebook:focus-visible {
+  color: #fff;
+  text-decoration: none;
+  background: #082b73;
 }
 
 .course__chapter--locked .course__number,
