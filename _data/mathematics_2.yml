@@ -5,7 +5,7 @@
 # para abrir un tema: basta con subir sus archivos.
 #
 # materials: botones (apuntes, slides, soluciones).
-# code: cuadernos de Python, uno por ejemplo. Salen en la fila "Code" bajo los botones,
+# code: cuadernos de Python, uno por ejemplo. Salen en la fila "Codes" bajo los botones,
 # y cada uno se abre en Google Colab, que lo lee de este repositorio.
 #
 # Este repositorio es público: un PDF subido se puede descargar aunque la página no
