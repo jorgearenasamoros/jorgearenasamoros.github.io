@@ -20,6 +20,8 @@ chapters:
         file: "ch1-notes.pdf"
       - label: "Slides"
         file: "ch1-slides.pdf"
+      - label: "Problems"
+        file: "ch1-problems.pdf"
       - label: "Solutions"
         file: "ch1-solutions.pdf"
     code:
@@ -36,6 +38,8 @@ chapters:
         file: "ch2-slides.pdf"
       - label: "Slides: topology"
         file: "ch2-slides-topology.pdf"
+      - label: "Problems"
+        file: "ch2-problems.pdf"
       - label: "Solutions"
         file: "ch2-solutions.pdf"
 
@@ -47,6 +51,8 @@ chapters:
         file: "ch3-notes.pdf"
       - label: "Slides"
         file: "ch3-slides.pdf"
+      - label: "Problems"
+        file: "ch3-problems.pdf"
       - label: "Solutions"
         file: "ch3-solutions.pdf"
 
@@ -60,6 +66,8 @@ chapters:
         file: "ch4-slides.pdf"
       - label: "Slides: inequality constraints"
         file: "ch4-slides-inequality.pdf"
+      - label: "Problems"
+        file: "ch4-problems.pdf"
       - label: "Solutions"
         file: "ch4-solutions.pdf"
 
@@ -71,6 +79,8 @@ chapters:
         file: "ch5-notes.pdf"
       - label: "Slides"
         file: "ch5-slides.pdf"
+      - label: "Problems"
+        file: "ch5-problems.pdf"
       - label: "Solutions"
         file: "ch5-solutions.pdf"
 
