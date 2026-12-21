@@ -6,10 +6,12 @@ permalink: /teaching/mathematics-2/
 ---
 {% comment %}
   Temas y archivos en _data/mathematics_2.yml. Un tema está abierto si alguno de sus
-  PDF existe en assets/teaching/mathematics-2/; si no, sale con candado.
+  archivos existe en assets/teaching/mathematics-2/; si no, sale con candado. Los
+  cuadernos (colab: true) se abren en Google Colab, que los lee de este repositorio.
 {% endcomment %}
 {% assign course = site.data.mathematics_2 %}
 {% assign folder = "/assets/teaching/mathematics-2/" %}
+{% capture colab %}https://colab.research.google.com/github/{{ site.github_username }}/{{ site.github_username }}.github.io/blob/master{% endcapture %}
 
 <p>Business Administration and Marketing,<br>
 University of Alicante.<br>
@@ -18,7 +20,7 @@ Academic year 2026-27, second semester.<br>
 
 <ol class="course">
 {% for chapter in course.chapters %}
-  {% capture links %}{% for material in chapter.materials %}{% assign path = folder | append: material.file %}{% assign pdf = site.static_files | where: "path", path | first %}{% if pdf %}<a class="btn btn--primary" href="{{ path | relative_url }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
+  {% capture links %}{% for material in chapter.materials %}{% assign path = folder | append: material.file %}{% assign uploaded = site.static_files | where: "path", path | first %}{% if uploaded %}{% if material.colab %}{% assign href = colab | append: path %}{% else %}{% assign href = path | relative_url %}{% endif %}<a class="btn btn--primary" href="{{ href }}">{{ material.label }}</a> {% endif %}{% endfor %}{% endcapture %}
   {% assign links = links | strip %}
   <li class="course__chapter{% if links == '' %} course__chapter--locked{% endif %}">
     <span class="course__number" aria-hidden="true">{{ chapter.number }}</span>
