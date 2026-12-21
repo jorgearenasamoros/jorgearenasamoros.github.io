@@ -345,6 +345,16 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   margin: 0.2em 0 0;
 }
 
+/* Enlaces de Teaching y de la página del curso en azul marino (el de los recuadros del blog), no en gris */
+.page__content a.course-link,
+.page__content a.course-link:visited {
+  color: #082b73;
+}
+
+.page__content a.course-link:hover {
+  color: mix(#000, #082b73, 25%);
+}
+
 .course__chapter--locked .course__number,
 .page__content .course__chapter--locked .course__title {
   color: $muted-text-color;
