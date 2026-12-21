@@ -32,6 +32,8 @@ chapters:
         file: "ch1-python-rocket.ipynb"
       - title: "Example 1: the diet problem"
         file: "ch1-python-diet.ipynb"
+      - title: "Problem 1.10: assembling phones"
+        file: "ch1-python-phones.ipynb"
 
   - number: 2
     title: "Preliminaries"
