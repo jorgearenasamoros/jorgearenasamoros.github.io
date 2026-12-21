@@ -6,7 +6,9 @@
 #
 # materials: botones (apuntes, slides, soluciones).
 # code: cuadernos de Python, uno por ejemplo. Salen en la fila "Codes" bajo los botones,
-# y cada uno se abre en Google Colab, que lo lee de este repositorio.
+# y cada uno se abre en Google Colab, que lo lee de este repositorio. Su título es el del
+# ejemplo o problema de los apuntes que resuelve ("Example 1: the diet problem",
+# "Problem 1.9: ..."), o "Warm-up: ..." si no está en los apuntes.
 #
 # Este repositorio es público: un PDF subido se puede descargar aunque la página no
 # lo enlace. No subir nada antes de querer abrirlo.
@@ -25,9 +27,9 @@ chapters:
       - label: "Solutions"
         file: "ch1-solutions.pdf"
     code:
-      - title: "The rocket: what is maximizing?"
+      - title: "Warm-up: the rocket"
         file: "ch1-python-rocket.ipynb"
-      - title: "The diet problem"
+      - title: "Example 1: the diet problem"
         file: "ch1-python-diet.ipynb"
 
   - number: 2
