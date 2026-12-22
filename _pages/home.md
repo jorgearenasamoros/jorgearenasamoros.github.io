@@ -9,7 +9,7 @@ classes: home
 
 Welcome to my personal website!
 
-I am a PhD student in Economics at the University of Alicante.
+I am a PhD student in Economics.
 
 My research focuses on **macro-finance** and **econometrics**, with a particular interest in forecasting and identification methods for commodity markets and monetary policy.
 
