@@ -22,6 +22,19 @@
   }
 }
 
+/* Portada: el texto ocupa algo más del hueco libre de la derecha (el tema deja 300px),
+   para que la frase de presentación quepa en una línea */
+@media (min-width: 80em) {
+  .home .page {
+    padding-inline-end: 260px;
+  }
+}
+
+/* Texto de la foto: "University of Alicante" no se parte, pasa entero a la segunda línea */
+.author__bio .nowrap {
+  white-space: nowrap;
+}
+
 /* Avatar encima del bio, foto apaisada sin recorte, sin clic, sin neblina */
 .sidebar .author__avatar,
 .sidebar .author__avatar:hover,

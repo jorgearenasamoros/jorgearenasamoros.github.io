@@ -4,6 +4,7 @@ permalink: /
 redirect_from:
   - /home/
 author_profile: true
+classes: home
 ---
 
 Welcome to my personal website!
