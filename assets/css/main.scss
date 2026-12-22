@@ -97,11 +97,18 @@
     position: relative;
   }
 
+  /* El recuadro se ajusta al texto (con 100% medía lo que el botón y los nombres se salían) */
   .sidebar .author__urls {
     position: absolute;
     left: 0 !important;
     right: auto !important;
-    width: 100%;
+    width: max-content;
+  }
+
+  /* y su flechita queda bajo el botón */
+  .sidebar .author__urls::before,
+  .sidebar .author__urls::after {
+    left: 22px;
   }
 }
 
