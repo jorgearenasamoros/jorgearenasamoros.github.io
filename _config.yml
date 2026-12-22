@@ -87,6 +87,8 @@ social:
   links:
     - "https://www.linkedin.com/in/jorge-arenas-502266162/"
     - "https://github.com/jorgearenasamoros"
+    - "https://scholar.google.com/citations?user=enoBC0UAAAAJ"
+    - "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10388856"
 
 # Ocultar el enlace "Feed" (RSS del blog) del pie de página y del <head>
 atom_feed:
