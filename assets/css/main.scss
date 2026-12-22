@@ -303,6 +303,12 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   color: #171516;
 }
 
+/* Barra lateral: icono de Google Scholar en el azul de su logo, como el de LinkedIn
+   (el tema no le da color). En el pie sigue en negro, por lo mismo que el de LinkedIn */
+.sidebar .social-icons .fa-google-scholar {
+  color: #4285f4;
+}
+
 /* Página de un curso (Teaching): los temas en orden, separados por una línea. El tema
    abierto lleva sus botones; el que aún no lo está, un candado y el texto atenuado */
 .page__content .course {
