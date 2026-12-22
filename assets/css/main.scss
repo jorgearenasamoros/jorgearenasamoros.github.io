@@ -30,11 +30,6 @@
   }
 }
 
-/* Texto de la foto: "University of Alicante" no se parte, pasa entero a la segunda línea */
-.author__bio .nowrap {
-  white-space: nowrap;
-}
-
 /* Avatar encima del bio, foto apaisada sin recorte, sin clic, sin neblina */
 .sidebar .author__avatar,
 .sidebar .author__avatar:hover,

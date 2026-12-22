@@ -61,7 +61,7 @@ author:
   #name   : "Jorge Arenas Amorós"
   avatar : "/assets/images/foto_pizarra.JPG"
   avatar_alt: "Jorge Arenas Amorós, PhD student in Economics at the University of Alicante" # descripción de la foto (no se ve en la página)
-  bio    : "PhD Candidate in Economics at <span class='nowrap'>University of Alicante</span>"
+  bio    : "PhD Candidate in Economics at <br>University of Alicante"
   location: "Alicante, Spain"
   email: "jorgearenasamoros@gmail.com"
   links:
