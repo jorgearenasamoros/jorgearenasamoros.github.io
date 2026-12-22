@@ -15,7 +15,7 @@
 # in the templates via {{ site.myvariable }}.
 title: "Jorge Arenas Amorós"
 email: "jorgearenasamoros@gmail.com"
-description: "PhD Candidate in University of Alicante"
+description: "Jorge Arenas Amorós"
 #twitter_username: username
 github_username: jorgearenasamoros
 minimal_mistakes_skin: "air"
@@ -55,6 +55,7 @@ plugins:
   - jekyll-feed
   - jemoji
   - jekyll-include-cache
+  - jekyll-redirect-from
 
 author:
   #name   : "Jorge Arenas Amorós"
@@ -78,6 +79,14 @@ author:
 #    - label: "Instagram"
 #      icon: "fab fa-fw fa-instagram"
 #      url: "https://instagram.com/"
+
+# Datos para Google (schema.org Person en la portada): nombre y perfiles de la misma persona
+social:
+  type: Person
+  name: "Jorge Arenas Amorós"
+  links:
+    - "https://www.linkedin.com/in/jorge-arenas-502266162/"
+    - "https://github.com/jorgearenasamoros"
 
 # Ocultar el enlace "Feed" (RSS del blog) del pie de página y del <head>
 atom_feed:

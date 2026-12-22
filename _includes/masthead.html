@@ -2,11 +2,10 @@
   Copia de _includes/masthead.html del tema minimal-mistakes, con un único
   cambio: la pestaña de la página actual lleva aria-current="page" para que
   quede marcada (ver assets/css/main.scss), y la de su sección aria-current="true"
-  (p. ej. Blog en una entrada bajo /blog/). La raíz / cuenta como Home.
+  (p. ej. Blog en una entrada bajo /blog/).
 {% endcomment %}
 {% assign locale = include.locale | default: site.locale %}
 {% assign current_url = page.url %}
-{% if current_url == "/" %}{% assign current_url = "/home/" %}{% endif %}
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
 
 <div class="masthead">
