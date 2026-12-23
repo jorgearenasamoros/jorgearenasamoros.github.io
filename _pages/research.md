@@ -33,5 +33,5 @@ with [Francesco Ravazzolo](http://francescoravazzolo.com/#home) and [Simone Gian
 **Stochastic volatility and useful prior information in structural VARs**  
 _(Abstract coming soon!)_
 
-**New measures of market-based monetary policy surprises in macroeconomic outcomes**  
+**New measures of market-based monetary policy surprises**  
 _(Abstract coming soon!)_
