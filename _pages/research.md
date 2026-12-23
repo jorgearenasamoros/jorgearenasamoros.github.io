@@ -30,7 +30,8 @@ Fed funds futures price the expected policy path entangled with a risk premium. 
 **Nonlinear price dynamics in gas and electricity markets**  
 with [Francesco Ravazzolo](http://francescoravazzolo.com/#home) and [Simone Giannerini](https://www.simonegiannerini.net/homepage)
 
-**Stochastic volatility and useful prior information in structural VARs**
+**Stochastic volatility and useful prior information in structural VARs**  
+_(Abstract coming soon!)_
 
-**New measures of market-based monetary policy surprises in macroeconomic outcomes** 
+**New measures of market-based monetary policy surprises in macroeconomic outcomes**  
 _(Abstract coming soon!)_
