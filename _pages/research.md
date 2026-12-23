@@ -2,12 +2,14 @@
 layout: single
 title: "Research"
 permalink: /research/
+classes: research
 ---
 
 ## Working Papers
 
-**Revisiting Fundamentals of the European Gas Market: The Role of Supply Substitution**  
-[Slides](/assets/paper_gas/slides.pdf){: .btn .btn--primary} [Paper](/assets/paper_gas/draft.pdf){: .btn .btn--primary} [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6246818){: .btn .btn--primary}  
+### Revisiting Fundamentals of the European Gas Market: The Role of Supply Substitution
+[Slides](/assets/paper_gas/slides.pdf) · [Paper](/assets/paper_gas/draft.pdf) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6246818) · [Blog post](/blog/hormuz-gas-winter-scenarios/)
+
 <details>
 <summary><strong>Abstract</strong> </summary>
 <p>
@@ -15,8 +17,9 @@ The 2022 European energy crisis exposed the central role of supply substitution 
 </p>
 </details>
 
-**What Do Fed Funds Futures Price?**  
-[SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7536678){: .btn .btn--primary}  
+### What Do Fed Funds Futures Price?
+[SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7536678)
+
 <details>
 <summary><strong>Abstract</strong> </summary>
 <p>
@@ -24,14 +27,21 @@ Fed funds futures price the expected policy path entangled with a risk premium. 
 </p>
 </details>
 
----
-
 ## Work in progress
-**Nonlinear price dynamics in gas and electricity markets**  
+
+### Nonlinear price dynamics in gas and electricity markets
 with [Francesco Ravazzolo](http://francescoravazzolo.com/#home) and [Simone Giannerini](https://www.simonegiannerini.net/homepage)
 
-**Stochastic volatility and useful prior information in structural VARs**  
+### Stochastic volatility and useful prior information in structural VARs
 _(Abstract coming soon!)_
 
-**New measures of market-based monetary policy surprises**  
+### New measures of market-based monetary policy surprises
 _(Abstract coming soon!)_
+
+## Conferences and Presentations
+
+2026
+: 3rd BI–LUISS–unibz PhD Workshop, Bolzano
+: IAAE Annual Conference, Lisbon
+: ICMAIF, Rethymno (also discussant)
+: Annual Conference on Economic Analysis, Alicante

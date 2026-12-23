@@ -1,0 +1,3 @@
+IBM Plex Sans (ibm-plex-sans.woff2 and ibm-plex-sans-italic.woff2, Latin subset, version 3.201)
+Copyright 2019 IBM Corp. All rights reserved.
+Licensed under the SIL Open Font License, Version 1.1: https://scripts.sil.org/OFL

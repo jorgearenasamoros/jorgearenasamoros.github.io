@@ -5,7 +5,7 @@ permalink: /teaching/
 ---
 
 
-**Teaching Assistant** | Departamento de Fundamentos del Análisis Económico
+**Teaching Assistant** \| Departamento de Fundamentos del Análisis Económico
 
 - **Introduction to Statistics** (2022-23, 2023-24) - Probability theory and statistics, undergraduate
 - **Introduction to Macroeconomics** (2023-24, 2024-25) - Introductory macroeconomics, undergraduate

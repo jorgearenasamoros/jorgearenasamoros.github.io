@@ -1,0 +1,13 @@
+---
+layout: single
+title: "Curriculum Vitae"
+permalink: /cv/
+---
+{% comment %}
+  El CV, a la vista: assets/js/cv.js dibuja aquí las páginas del PDF que esté subido. Para
+  actualizarlo basta con cambiar assets/CV_Jorge.pdf.
+{% endcomment %}
+{% assign cv = '/assets/CV_Jorge.pdf' | relative_url %}
+<p><a class="btn btn--primary" href="{{ cv }}">Download CV (PDF)</a></p>
+<a class="cv-pages" href="{{ cv }}" aria-label="Open the CV (PDF)"></a>
+<script type="module" src="{{ '/assets/js/cv.js' | relative_url }}"></script>

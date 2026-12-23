@@ -1,48 +1,18 @@
 {% comment %}
-  Copia de _includes/masthead.html del tema minimal-mistakes, con un único
-  cambio: la pestaña de la página actual lleva aria-current="page" para que
-  quede marcada (ver assets/css/main.scss), y la de su sección aria-current="true"
-  (p. ej. Blog en una entrada bajo /blog/).
+  Cabecera propia, en lugar de la del tema (que en el móvil escondía las pestañas tras un
+  botón): el nombre y las pestañas de _data/navigation.yml, siempre a la vista. La pestaña de
+  la página actual lleva aria-current="page" y la de su sección aria-current="true" (p. ej.
+  Blog en una entrada bajo /blog/); con eso quedan marcadas (ver assets/css/main.scss).
 {% endcomment %}
-{% assign locale = include.locale | default: site.locale %}
 {% assign current_url = page.url %}
-{% capture logo_path %}{{ site.logo }}{% endcapture %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
-        {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
-        {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}">
-          {{ site.masthead_title | default: site.title | escape_once | strip }}
-          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
-        </a>
-        <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
-            <li class="masthead__menu-item">
-              <a
-                href="{{ link.url | relative_url }}"
-                {% if link.url == current_url %} aria-current="page"{% elsif link.url != "/" and current_url contains link.url %} aria-current="true"{% endif %}
-                {% if link.description %} title="{{ link.description }}"{% endif %}
-                {% if link.target %} target="{{ link.target }}"{% endif %}
-              >{{ link.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-        {% if site.search == true %}
-        <button class="search__toggle" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
-          <i class="fas fa-search"></i>
-        </button>
-        {% endif %}
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.masthead_title | default: site.title | escape_once | strip }}</a>
+    <nav id="site-nav" class="menu" aria-label="Primary navigation">
+      {%- for link in site.data.navigation.main %}
+      <a href="{{ link.url | relative_url }}"{% if link.url == current_url %} aria-current="page"{% elsif link.url != "/" and current_url contains link.url %} aria-current="true"{% endif %}>{{ link.title }}</a>
+      {%- endfor %}
+    </nav>
   </div>
 </div>

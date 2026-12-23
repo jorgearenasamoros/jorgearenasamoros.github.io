@@ -18,14 +18,14 @@ email: "jorgearenasamoros@gmail.com"
 description: "Jorge Arenas Amorós"
 #twitter_username: username
 github_username: jorgearenasamoros
-minimal_mistakes_skin: "air"
+minimal_mistakes_skin: "default" # colores y letra, en assets/css/main.scss
 url: "https://jorgearenasamoros.github.io"
 baseurl: ""
 #search: true
 
 # Build settings
 markdown: kramdown
-remote_theme: mmistakes/minimal-mistakes
+remote_theme: mmistakes/minimal-mistakes@fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14 # versión fija (4.28.1, diciembre de 2026): el tema no cambia solo
 # Outputting
 permalink: /:categories/:title/
 paginate: 5 # amount of posts to show

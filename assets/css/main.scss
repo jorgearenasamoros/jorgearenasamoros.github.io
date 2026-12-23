@@ -2,145 +2,398 @@
 # Only the main import below
 ---
 
+/* Diseño: fondo blanco, letra IBM Plex Sans, azul marino y verde pizarra. Aquí van las
+   variables del tema; después de los @import, lo que cambia sobre él */
+$navy: #082b73;         // títulos, enlaces y botones
+$green: #22673c;        // pestaña actual, abstracts y números de los temas
+$shade: #f4f6f9;        // fondo de los recuadros
+$page-width: 1080px;    // cabecera, página y pie
+
+$background-color: #fff;
+$text-color: #1f2933;
+$muted-text-color: #5b6672;
+$border-color: #e3e6ea;
+$footer-background-color: $background-color;
+$primary-color: $navy;
+$link-color: $navy;
+$link-color-hover: $green;
+$link-color-visited: $navy;
+
+$sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$caption-font-family: $sans-serif;
+$doc-font-size: 16px;           // móvil
+$doc-font-size-medium: 17px;    // desde 768px
+$doc-font-size-large: 17px;
+$doc-font-size-x-large: 17px;
+$intro-transition: none;        // sin el fundido al abrir cada página
+
+/* La letra se sirve desde la propia web; cada archivo lleva todos los grosores */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-italic.woff2") format("woff2");
+}
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
-/* Sidebar más ancho + contenido ajustado para que no se solapen */
-@media (min-width: 1024px) {
-  .sidebar {
-    width: 320px !important;
-    float: left !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
-
-  /* .archive = layout home, .page = layout single */
-  .archive,
-  .page {
-    float: right !important;
-    width: calc(100% - 350px) !important;
-  }
+/* ---------- Página: una columna de texto centrada ---------- */
+html {
+  overflow-y: scroll;    /* con la barra siempre, el menú no se mueve de una página a otra */
 }
 
-/* Portada: el texto ocupa algo más del hueco libre de la derecha (el tema deja 300px),
-   para que la frase de presentación quepa en una línea */
-@media (min-width: 80em) {
-  .home .page {
-    padding-inline-end: 260px;
-  }
+body {
+  line-height: 1.6;
 }
 
-/* Avatar encima del bio, foto apaisada sin recorte, sin clic, sin neblina */
-.sidebar .author__avatar,
-.sidebar .author__avatar:hover,
-.sidebar .h-card .author__avatar,
-.sidebar .h-card:hover .author__avatar {
-  display: block !important;
-  width: 100%;
+/* Los iconos son etiquetas <i>: sin esto, la letra cursiva se descargaría en todas las páginas */
+i[class*="fa-"] {
+  font-style: normal;
+}
+
+#main {
+  max-width: $page-width;
+  padding: 44px 24px 24px;
+}
+
+.page,
+.archive,
+.page__related {
   float: none;
-  margin-bottom: 10px;
-  opacity: 1 !important;
-  filter: none !important;
-  transition: none !important;
+  width: auto;
+  max-width: 42em;
+  margin: 0 auto;
+  padding: 0;
 }
 
-.sidebar .author__avatar a,
-.sidebar .author__avatar a:hover,
-.sidebar .author__avatar a:focus,
-.sidebar .author__avatar a:active {
-  pointer-events: none !important;
-  cursor: default !important;
-  opacity: 1 !important;
-  filter: none !important;
-  transition: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
+.page .page__inner-wrap {
+  display: flow-root;
+  float: none;
+  margin-top: 0;
 }
 
-.sidebar .author__avatar img,
-.sidebar .author__avatar:hover img,
-.sidebar .h-card:hover .author__avatar img {
-  border-radius: 6px;
-  max-width: 100%;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  opacity: 1 !important;
-  filter: none !important;
-  transition: none !important;
-  box-shadow: none !important;
+.page__title {
+  margin: 0 0 0.4em;
+  font-size: 29px;
+  line-height: 1.25;
+  color: $navy;
+
+  a {
+    color: inherit;
+  }
 }
 
-.sidebar .author__content {
-  display: block !important;
-  width: 100%;
-  padding-left: 0;
+/* Sin título visible en las páginas del menú (ya lo indica la pestaña marcada);
+   se mantiene para lectores de pantalla y para el título de la pestaña del navegador */
+body:has(.menu a[aria-current="page"]) .page__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* Móvil: foto centrada, limitada en tamaño, sin solapamiento */
-@media (max-width: 1023px) {
-  .sidebar .h-card {
-    display: block !important;
+/* Al volver atrás con el ratón, sin recuadro sobre el enlace; con el teclado, en verde */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid $green;
+  outline-offset: 3px;
+}
+
+.archive__item-title {
+  overflow: visible;    /* el tema recorta estos títulos y taparía ese recuadro */
+}
+
+/* ---------- Cabecera: el nombre y las cinco pestañas, siempre a la vista ---------- */
+.masthead {
+  background: $background-color;
+}
+
+.masthead__inner-wrap {
+  align-items: center;
+  max-width: $page-width;
+  padding: 0 24px;
+
+  &::after {
+    display: none;
+  }
+}
+
+.masthead .site-title {
+  font-size: 20px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;    /* solo hace falta con la página o la letra muy ampliadas */
+  gap: 26px;
+
+  a {
+    padding: 18px 0 15px;
+    border-bottom: 2px solid transparent;
+    font-size: 16px;
+    font-weight: bold;
+    color: $muted-text-color;
   }
 
-  .sidebar .author__avatar {
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    text-align: center;
+  a:hover,
+  a[aria-current] {
+    color: $navy;
+  }
 
-    img {
-      width: 55% !important;
-      max-width: 220px;
+  /* la pestaña de la página (o sección) actual queda marcada */
+  a[aria-current] {
+    border-bottom-color: $green;
+  }
+}
+
+/* En el ordenador, la cabecera sigue arriba al bajar (y no tapa el sitio al que lleva un #) */
+@include breakpoint($medium) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .masthead {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* ---------- Portada: la foto a la izquierda ---------- */
+@media screen and (min-width: 48em) {
+  .home #main {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.home .page {
+  max-width: none;
+  margin: 0;
+}
+
+.sidebar {
+  float: none;
+  width: auto;
+  opacity: 1;
+
+  &.sticky {
+    max-height: none;
+    overflow: visible;
+  }
+
+  > * {
+    margin: 0;
+  }
+}
+
+.author__avatar {
+  display: block;
+  width: auto;
+  height: auto;
+
+  img {
+    display: block;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+  }
+}
+
+.author__content {
+  display: block;
+  padding: 0;
+}
+
+.author__name {
+  display: none;    /* vacío: el nombre ya está en la cabecera */
+}
+
+.author__bio {
+  margin: 14px 0 10px;
+}
+
+.sidebar .author__bio p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.author__urls-wrapper {
+  display: block;
+  cursor: auto;
+}
+
+.author__urls {
+  display: block;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+.sidebar .author__urls li,
+.sidebar .author__urls a {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ---------- Texto ---------- */
+.page__content {
+  > p {
+    margin-bottom: 14px;
+  }
+
+  > h2 {
+    margin: 38px 0 14px;
+    padding-bottom: 7px;
+    font-size: 19px;
+    line-height: 1.3;
+    color: $navy;
+  }
+
+  a:not(.btn) {
+    text-decoration-color: rgba($navy, 0.55);
+    text-underline-offset: 2px;
+
+    &:hover {
+      text-decoration-color: currentColor;
     }
   }
 
-  .sidebar .author__content {
-    display: block !important;
-    padding-left: 0 !important;
-  }
+  .btn--primary {
+    margin-top: 0.4em;
+    padding: 6px 13px;
+    font-size: 15px;
 
-  /* Dropdown "Follow" dentro de la pantalla */
-  .sidebar .author__urls-wrapper {
-    position: relative;
-  }
-
-  /* El recuadro se ajusta al texto (con 100% medía lo que el botón y los nombres se salían) */
-  .sidebar .author__urls {
-    position: absolute;
-    left: 0 !important;
-    right: auto !important;
-    width: max-content;
-  }
-
-  /* y su flechita queda bajo el botón */
-  .sidebar .author__urls::before,
-  .sidebar .author__urls::after {
-    left: 22px;
+    &:hover {
+      background-color: $green;
+    }
   }
 }
 
-/* Research: abstract pegado a su paper y más aire entre papers */
-.page__content p:has(+ details) {
-  margin-bottom: 0.3em;
+.header-link {
+  display: none;    /* el icono de enlace que el tema pone junto a los títulos */
 }
 
-.page__content details + p {
-  margin-top: 1.3em;
+table {
+  font-size: 15px;
 }
 
-/* Botones de enlaces (Slides, Paper, SSRN) algo separados del título */
-.page__content .btn {
-  margin-top: 0.5em;
+thead {
+  background: none;
+  border-bottom-color: $muted-text-color;
 }
 
-/* Abstract desplegable: enlace azul con flecha y el texto en un panel */
+td {
+  border-bottom-color: $border-color;
+}
+
+figcaption {
+  font-size: 14.5px;
+}
+
+/* Nota bajo una tabla (<small>), como los pies de las figuras */
+.page__content p > small {
+  display: block;
+  font-size: 14.5px;
+  color: $muted-text-color;
+}
+
+/* Ecuaciones (MathJax): si no caben en pantallas estrechas, se desplazan dentro de su caja */
+.page__content mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---------- Research ---------- */
+/* El título de cada trabajo (###) y, debajo, la línea con sus enlaces o sus coautores */
+.research .page__content {
+  h3 {
+    margin: 24px 0 3px;
+    font-size: 1em;
+    line-height: inherit;
+  }
+
+  h2 + h3 {
+    margin-top: 0;
+  }
+
+  h3 + p {
+    margin-bottom: 3px;
+    font-size: 16px;
+    color: $muted-text-color;
+  }
+}
+
+/* Congresos: el año a la izquierda y la lista a la derecha */
+.research .page__content dl {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.research .page__content dt {
+  grid-column: 1;
+  margin: 0;
+  color: $navy;
+}
+
+.research .page__content dd {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1em;
+}
+
+/* Abstract desplegable: enlace verde con flecha y el texto en un recuadro */
+.page__content details {
+  margin-top: 3px;
+}
+
 .page__content details > summary {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  font-size: 0.8em;
-  color: $primary-color;
+  font-size: 15px;
+  color: $green;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -169,14 +422,12 @@
 }
 
 .page__content details > p {
-  margin: 0.6em 0 0;
+  margin: 8px 0 0;
   padding: 0.9em 1.1em;
-  background: #fff;
-  border-left: 3px solid $primary-color;
+  background: $shade;
+  border-left: 3px solid $green;
   border-radius: 0 $border-radius $border-radius 0;
-  font-size: 0.8em;
-  line-height: 1.6;
-  color: $muted-text-color;
+  font-size: 15.5px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -190,101 +441,31 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Menú: la pestaña de la página (o sección) actual queda marcada con la barra azul del hover */
-.greedy-nav .visible-links a[aria-current]:before {
-  transform: scaleX(1);
-}
+/* ---------- Blog ---------- */
+/* Fecha y tiempo de lectura, sin iconos */
+.page__meta,
+.list__item .page__meta,
+.grid__item .page__meta {
+  font-size: 14.5px;
 
-.greedy-nav .hidden-links a[aria-current] {
-  font-weight: bold;
-}
-
-/* Sin título visible en las páginas del menú (ya lo indica la pestaña marcada);
-   se mantiene para lectores de pantalla y para el título de la pestaña del navegador */
-body:has(.greedy-nav a[aria-current="page"]) .page__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Entradas: ocultar "You May Also Enjoy" mientras no haya otras entradas que sugerir */
-.page__related:not(:has(.grid__item)) {
-  display: none;
-}
-
-/* Ecuaciones (MathJax): si no caben en pantallas estrechas, se desplazan dentro de su caja */
-.page__content mjx-container[display="true"] {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-/* Entradas del blog: sin barra lateral, el texto ocupa ese espacio (columna centrada) */
-@media (min-width: 1024px) {
-  .blog-post .page {
-    float: none !important;
-    width: 100% !important;
-    max-width: 40em;
-    margin-inline: auto;
-    padding-inline-end: 0;
+  i {
+    display: none;
   }
 }
 
-/* Entradas del blog: recuadro de resumen ("In short") con el tamaño de letra del texto,
-   fondo blanco sobre el gris de la página y borde azul marino como el de las figuras */
-.blog-post .page__content .notice--info {
-  margin: 1.5em 0 2em;
-  padding: 1.1em 1.4em;
-  font-size: 1em !important;            /* el tema fija 0.75em con !important */
-  line-height: 1.6;
-  color: inherit;
-  background-color: #fff;
-  border-left: 4px solid #082b73;
-  border-radius: 3px;
-  box-shadow: none;
+.page__meta-sep::before {
+  content: "\00b7";
+  padding-inline: 0.35em;
 }
 
-.blog-post .page__content .notice--info > p:first-child {
-  margin: 0 0 0.6em;
-  font-size: 0.75em !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #082b73;
-}
-
-.blog-post .page__content .notice--info ul {
-  margin: 0;
-  padding-left: 1.2em;
-}
-
-.blog-post .page__content .notice--info li {
-  margin-bottom: 0.5em;
-  font-size: 1em !important;
-}
-
-.blog-post .page__content .notice--info li:last-child {
-  margin-bottom: 0;
-}
-
-/* Blog: lista de entradas con títulos del mismo tamaño y fuente que los de los papers */
+/* Lista de entradas, con títulos del mismo tamaño y fuente que los de los papers */
 .blog-item {
   margin-bottom: 1.3em;
 }
 
 .blog-item__title {
   margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: inherit;
   font-size: 1em;
-  font-weight: bold;
   line-height: 1.5;
 }
 
@@ -297,28 +478,105 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   text-decoration: underline;
 }
 
-/* sin el recuadro azul al volver de la entrada con el ratón (sí con teclado) */
-.blog-item__title a:focus:not(:focus-visible) {
-  outline: none;
-}
-
 .blog-item .page__meta {
   margin: 0.2em 0 0;
 }
 
-/* Pie de página: icono de LinkedIn en negro, como el de GitHub (su azul apenas se ve sobre el azul) */
-.page__footer-follow .social-icons .fa-linkedin {
-  color: #171516;
+/* Recuadro de resumen ("In short") con el tamaño de letra del texto y borde azul marino como
+   el de las figuras */
+.blog-post .page__content .notice--info {
+  padding: 1.1em 1.4em;
+  font-size: 1em !important;            /* el tema fija 0.75em con !important */
+  background-color: $shade;
+  border-left: 4px solid $navy;
+  border-radius: 3px;
+  box-shadow: none;
 }
 
-/* Barra lateral: icono de Google Scholar en el azul de su logo, como el de LinkedIn
-   (el tema no le da color). En el pie sigue en negro, por lo mismo que el de LinkedIn */
-.sidebar .social-icons .fa-google-scholar {
-  color: #4285f4;
+.blog-post .page__content .notice--info > p:first-child {
+  margin: 0 0 0.6em;
+  font-size: 0.75em !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $navy;
 }
 
-/* Página de un curso (Teaching): los temas en orden, separados por una línea. El tema
-   abierto lleva sus botones; el que aún no lo está, un candado y el texto atenuado */
+.blog-post .page__content .notice--info ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.blog-post .page__content .notice--info li:last-child {
+  margin-bottom: 0;
+}
+
+/* Contador de descargas junto al botón del PDF: siempre en una línea */
+#pdf-downloads {
+  white-space: nowrap;
+}
+
+/* Al final de cada entrada: compartir, anterior y siguiente, y otras entradas */
+.page__share-title,
+.page__related-title {
+  color: $muted-text-color;
+}
+
+.page__share .btn {
+  padding: 6px 12px;
+  background: $background-color;
+  border: 1px solid $border-color;
+  color: $navy;
+
+  &:hover {
+    background: $shade;
+  }
+}
+
+.pagination--pager {
+  padding: 0.6em 1em;
+  font-size: 15px;
+  color: $navy;
+  border-color: $border-color;
+
+  &:hover {
+    background: $shade;
+    color: $navy;
+  }
+}
+
+.page__related {
+  padding-top: 34px;
+  border: 0;
+
+  .grid__item {
+    float: none;
+    width: auto;
+    margin: 0 0 1em;
+  }
+
+  .archive__item-title {
+    margin: 0;
+
+    a::before {
+      display: none;
+    }
+  }
+
+  .page__meta-sep,
+  .page__meta-sep::before {
+    display: inline;
+  }
+
+  .archive__item-excerpt {
+    margin: 0;
+    font-size: 15px;
+    color: $muted-text-color;
+  }
+}
+
+/* ---------- Página de un curso (Teaching) ---------- */
+/* Los temas en orden, separados por una línea. El tema abierto lleva sus botones; el que aún
+   no lo está, un candado y el texto atenuado */
 .page__content .course {
   margin: 1.8em 0 2em;
   padding: 0;
@@ -331,25 +589,24 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   column-gap: 0.9em;
   margin: 0;
   padding: 1.1em 0;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid #cfd5dc;
 }
 
 .page__content .course__chapter:last-child {
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1px solid #cfd5dc;
 }
 
 .course__number {
   font-size: 1.6em;
   font-weight: bold;
   line-height: 1;
-  color: $primary-color;
+  color: $green;
 }
 
 .page__content .course__title {
   margin: 0;
   padding: 0;
   border: 0;
-  font-family: inherit;
   font-size: 1em;
   line-height: 1.5;
 }
@@ -357,27 +614,17 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
 .page__content .course__topics,
 .page__content .course__status {
   margin: 0.2em 0 0;
-  font-size: 0.8em;
+  font-size: 14.5px;
   line-height: 1.5;
-  color: $muted-text-color;
+  color: #393e46;
 }
 
 .page__content .course__links {
   margin: 0.2em 0 0;
 }
 
-/* Enlaces de Teaching y de la página del curso en azul marino (el de los recuadros del blog), no en gris */
-.page__content a.course-link,
-.page__content a.course-link:visited {
-  color: #082b73;
-}
-
-.page__content a.course-link:hover {
-  color: mix(#000, #082b73, 25%);
-}
-
 /* Cuadernos de Colab de un tema: fila "Code" bajo los botones, un enlace por ejemplo, con
-   contorno y letra en azul marino (el de los enlaces del curso); al pasar el ratón, relleno */
+   contorno y letra en azul marino; al pasar el ratón, relleno */
 .page__content .course__code {
   margin-top: 0.6em;
 }
@@ -385,9 +632,9 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
 .page__content .course__code-label {
   display: block;
   margin-bottom: 0.35em;
-  font-size: 0.75em;
+  font-size: 14.5px;
   font-weight: bold;
-  color: #082b73;
+  color: $navy;
 }
 
 .page__content .course__code ul {
@@ -403,16 +650,14 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
   margin: 0;
 }
 
-.page__content a.course__notebook,
-.page__content a.course__notebook:visited {
+.page__content a.course__notebook {
   display: inline-block;
   padding: 0.35em 0.8em;
-  font-size: 0.7em;
+  font-size: 13.5px;
   line-height: 1.3;
-  color: #082b73;
   text-decoration: none;
-  background: #fff;
-  border: 1px solid #082b73;
+  background: $background-color;
+  border: 1px solid $navy;
   border-radius: $border-radius;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -421,10 +666,180 @@ body:has(.greedy-nav a[aria-current="page"]) .page__title {
 .page__content a.course__notebook:focus-visible {
   color: #fff;
   text-decoration: none;
-  background: #082b73;
+  background: $navy;
 }
 
 .course__chapter--locked .course__number,
 .page__content .course__chapter--locked .course__title {
   color: $muted-text-color;
+}
+
+/* ---------- CV: las páginas del PDF, que dibuja assets/js/cv.js ---------- */
+.cv-pages {
+  display: block;
+  margin-top: 18px;
+
+  /* si no se dibuja nada, el enlace vacío no estorba al teclado (y conserva su ancho) */
+  &:empty {
+    visibility: hidden;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+    border: 1px solid #cfd5dc;
+    border-radius: $border-radius;
+  }
+}
+
+/* ---------- Pie ---------- */
+.page__footer {
+  margin-top: 40px;
+  border-top: 1px solid $border-color;
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 16px 24px 26px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  a:hover {
+    color: $navy;
+  }
+}
+
+.page__footer-copyright {
+  font-size: 14px;
+}
+
+/* GitHub y LinkedIn, a la derecha, con los dos iconos en negro */
+.page__footer-follow {
+  order: 1;
+
+  li {
+    padding: 0;
+    font-size: 14px;
+    text-transform: none;
+  }
+
+  a {
+    padding: 0 0 0 14px;
+    font-weight: normal;
+  }
+
+  .social-icons .fa-linkedin {
+    color: #171516;
+  }
+}
+
+/* ---------- Móvil ---------- */
+@include breakpoint(max-width $medium - 1px) {
+  .masthead__inner-wrap {
+    display: block;
+    padding: 12px 16px 0;
+  }
+
+  .menu {
+    gap: 0;
+    justify-content: space-between;
+    margin: 4px -7px 0;
+
+    a {
+      padding: 8px 7px;
+      font-size: 15px;
+    }
+  }
+
+  #main {
+    padding: 22px 16px 8px;
+  }
+
+  .page__title {
+    font-size: 24px;
+  }
+
+  /* Portada: la foto, a su derecha los tres datos y debajo el puesto */
+  .h-card {
+    display: grid;
+    grid-template-columns: minmax(0, 168px) auto;
+    justify-content: start;
+    align-items: center;
+    column-gap: 18px;
+  }
+
+  .author__content {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .author__bio {
+    margin: 22px 0 0;
+  }
+
+  .home .page__content {
+    margin-top: 24px;
+  }
+
+  .page__content .course__links .btn--primary,
+  .page__content .pdf-download .btn--primary {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .page__footer footer {
+    column-gap: 8px;
+    padding: 14px 16px 22px;
+  }
+
+  .page__footer-copyright,
+  .page__footer-follow li {
+    font-size: 13px;
+  }
+
+  .page__footer-follow li + li::before {
+    padding: 0;
+  }
+
+  .page__footer-follow a {
+    padding: 0 10px 0 0;
+  }
+
+  .page__footer-follow li:last-child a {
+    padding-right: 0;
+  }
+}
+
+/* Tablas: que quepan enteras en el móvil */
+@media screen and (max-width: 430px) {
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding-inline: 0.3em;
+  }
+}
+
+/* ---------- Al imprimir ---------- */
+@media print {
+  /* el recuadro "In short" no se parte entre dos hojas */
+  .blog-post .page__content .notice--info {
+    break-inside: avoid;
+  }
+
+  /* sin la dirección completa de cada cuaderno de Colab, que no cabe en su recuadro */
+  .page__content a.course__notebook::after {
+    content: none;
+  }
 }

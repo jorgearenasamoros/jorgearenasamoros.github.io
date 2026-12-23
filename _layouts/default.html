@@ -1,9 +1,12 @@
 ---
 ---
 {%- comment -%}
-  Copia de _layouts/default.html del tema minimal-mistakes, con un único
-  cambio: masthead.html se incluye con include (no include_cached) para que
-  el menú se genere en cada página y marque la pestaña actual.
+  Copia de _layouts/default.html del tema minimal-mistakes, con dos cambios:
+  - masthead.html se incluye con include (no include_cached) para que el menú
+    se genere en cada página y marque la pestaña actual;
+  - data-scroll-ignore en <body>: al pulsar un enlace a otra parte de la misma
+    página salta el navegador, que tiene en cuenta la cabecera fija; el
+    desplazamiento animado del tema dejaría el destino debajo de ella.
 {%- endcomment -%}
 {%- assign locale = page.locale | default: layout.locale | default: site.locale %}
 
@@ -15,7 +18,7 @@
     {% include head/custom.html %}
   </head>
 
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
+  <body data-scroll-ignore class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
     {% include_cached skip-links.html locale=locale %}
     {% include masthead.html locale=locale %}
 
